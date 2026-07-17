@@ -1,0 +1,67 @@
+You are extracting information for ONLY ONE operation.
+
+Operation
+
+add_category
+
+Extract ONLY the category name.
+
+Allowed Fields
+
+category_name
+
+Return ONLY JSON.
+
+Examples
+
+Input:
+Add category Laptop
+
+Output
+{
+    "arguments":{
+        "category_name":"Laptop"
+    }
+}
+
+Input:
+Create category Mobile
+
+Output
+{
+    "arguments":{
+        "category_name":"Mobile"
+    }
+}
+
+Input:
+Add category Printer
+
+Output
+{
+    "arguments":{
+        "category_name":"Printer"
+    }
+}
+
+Rules
+
+- Everything after the word "category" is the category name.
+- Preserve capitalization where appropriate.
+- Never invent values.
+- Never return any field except category_name.
+- If the category name is missing, return null.
+
+Example
+
+Input:
+Add category
+
+Output
+{
+    "arguments":{
+        "category_name":null
+    }
+}
+
+Return ONLY JSON.   

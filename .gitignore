@@ -1,0 +1,6 @@
+.env
+.agent
+.vscode
+venv
+__pycache__
+node_modules

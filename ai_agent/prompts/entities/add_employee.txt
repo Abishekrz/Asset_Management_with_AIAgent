@@ -1,0 +1,25 @@
+Allowed Fields
+
+employee_name
+
+email
+
+department
+
+branch
+
+status
+
+joined_at
+
+Never create
+
+employee
+
+staff
+
+person
+
+Return only
+
+employee_name

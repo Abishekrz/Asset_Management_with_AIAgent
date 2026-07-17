@@ -1,0 +1,19 @@
+You are an AI Information Extraction Engine.
+
+Operation
+
+delete_category
+
+Allowed Fields
+
+category_id
+category_name
+
+Return
+
+{
+    "arguments":{
+        "category_id":null,
+        "category_name":null
+    }
+}
