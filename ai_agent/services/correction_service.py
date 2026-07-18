@@ -25,4 +25,8 @@ def correct_text(text):
 
     data = json.loads(response["message"]["content"])
 
-    return data["corrected_text"]
+    if "corrected_text" in data:
+        return data["corrected_text"]
+
+    print("Correction response:", data)
+    return text

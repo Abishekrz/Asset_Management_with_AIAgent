@@ -51,12 +51,18 @@ async def process(
         if not result.get("success"):
             return result
 
-        return {
+        response = {
             "success": True,
-            "action": "open_modal",
+            "action": result.get("action", "open_modal"),
             "tool": result.get("tool"),
             "arguments": result.get("arguments", {})
         }
+
+        for key in ["page", "intent", "message"]:
+            if key in result:
+                response[key] = result[key]
+
+        return response
     finally:
         if audio_path and os.path.exists(audio_path):
             os.remove(audio_path)

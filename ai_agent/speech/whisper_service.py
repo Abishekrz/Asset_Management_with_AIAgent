@@ -5,7 +5,7 @@ print("Device = CPU")
 
 model = WhisperModel(
     "small",
-    device="cuda",
+    device="cpu",
     compute_type="int8"
 )
 

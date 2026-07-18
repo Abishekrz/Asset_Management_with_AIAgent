@@ -46,10 +46,12 @@ SCHEMA = {
     "delete_employee": {
 
         "required": [
-            "employee_id"
+            "employee_name"
         ],
 
-        "optional": []
+        "optional": [
+            "employee_id"
+        ]
 
     },
 
@@ -93,10 +95,10 @@ SCHEMA = {
     "delete_category": {
 
         "required": [
-            "category_id"
+            "category_name"
         ],
 
-        "optional": []
+        "optional": ["category_id"]
 
     },
 
@@ -280,11 +282,17 @@ def validate(ai_response: Dict):
 
             "success": False,
 
-            "error": "Missing required fields.",
+            "error": f"Missing required fields: {', '.join(missing)}",
 
             "missing": missing
 
         }
+
+    normalized_arguments = dict(arguments)
+
+    for field in optional:
+        if field not in normalized_arguments:
+            normalized_arguments[field] = None
 
     if illegal:
 
@@ -296,12 +304,10 @@ def validate(ai_response: Dict):
 
             "tool": tool,
 
-            "arguments": arguments,
+            "arguments": normalized_arguments,
 
             "errors": [
-
-                "Missing serial_number"
-
+                f"Illegal field(s): {', '.join(illegal)}"
             ],
 
             "warnings": []
@@ -316,7 +322,7 @@ def validate(ai_response: Dict):
 
         "tool": tool,
 
-        "arguments": arguments,
+        "arguments": normalized_arguments,
 
         "errors": [],
 
