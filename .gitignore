@@ -1,6 +1,23 @@
+# Environment
 .env
-.agent
+.env.*
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# AI Agent temporary files
+ai_agent/uploads/
+
+# Build output
+asset_management/frontend/dist/
+
+# Logs
+*.log
 .vscode
-venv
-__pycache__
-node_modules
+.agent
