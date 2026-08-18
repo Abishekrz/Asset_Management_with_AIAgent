@@ -21,3 +21,5 @@ asset_management/frontend/dist/
 *.log
 .vscode
 .agent
+
+asset_management_backup
